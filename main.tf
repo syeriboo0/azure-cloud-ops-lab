@@ -90,8 +90,12 @@ resource "azurerm_linux_virtual_machine" "vm" {
   size                            = var.vm_size
   admin_username                  = var.admin_username
   disable_password_authentication = true
-  network_interface_ids           = [azurerm_network_interface.nic.id]
-  tags                            = var.tags
+
+  identity {
+    type = "SystemAssigned"
+  }
+  network_interface_ids = [azurerm_network_interface.nic.id]
+  tags                  = var.tags
 
   admin_ssh_key {
     username   = var.admin_username

@@ -40,3 +40,14 @@ variable "image_sku" {
   type    = string
   default = "server"
 }
+
+variable "alert_email" {
+  description = "Where alert emails are sent"
+  type        = string
+}
+
+variable "low_memory_bytes" {
+  description = "Alert when available memory drops below this (bytes)"
+  type        = number
+  default     = 104857600 # 100 MB
+}
